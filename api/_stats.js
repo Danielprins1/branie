@@ -55,6 +55,7 @@ export async function collectStats(get) {
   const byCode = new Map(codes.map((c) => [c.id, { name: c.metadata?.student || c.code, code: c.code, orders: 0, copies: 0 }]));
   const noCode = { orders: 0, copies: 0 };
   const total = { orders: 0, copies: 0, refunded: 0 };
+  const perDay = new Map(); // 'JJJJ-MM-DD' (Amsterdamse tijd) -> { copies, orders }
 
   for (const session of sessions) {
     if (session.payment_status !== 'paid' && session.payment_status !== 'no_payment_required') continue;
@@ -78,6 +79,11 @@ export async function collectStats(get) {
       if (!byCode.has(promoId)) byCode.set(promoId, { name: 'Andere code', code: '', orders: 0, copies: 0 });
       target = byCode.get(promoId);
     }
+    const day = new Date(session.created * 1000).toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' });
+    const slot = perDay.get(day) ?? { date: day, copies: 0, orders: 0 };
+    slot.copies += copies;
+    slot.orders += 1;
+    perDay.set(day, slot);
     target.orders += 1;
     target.copies += copies;
     total.orders += 1;
@@ -85,5 +91,6 @@ export async function collectStats(get) {
   }
 
   const people = [...byCode.values()].sort((a, b) => b.copies - a.copies || b.orders - a.orders || a.name.localeCompare(b.name, 'nl'));
-  return { updatedAt: new Date().toISOString(), edition: EDITION, total, noCode, people };
+  const daily = [...perDay.values()].sort((a, b) => a.date.localeCompare(b.date));
+  return { updatedAt: new Date().toISOString(), edition: EDITION, total, noCode, people, daily };
 }

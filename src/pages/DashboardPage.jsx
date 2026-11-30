@@ -1,10 +1,94 @@
 import { useCallback, useEffect, useState } from 'react';
-import { dashboard } from '../config/dashboard.js';
+import { dashboard, actions } from '../config/dashboard.js';
 import { brand } from '../config/site.js';
 import BrandLogo from '../components/BrandLogo.jsx';
 
 const KEY = 'branie-dashboard';
 const REFRESH_MS = 60000;
+
+const DAY = 86400000;
+const iso = (d) => d.toISOString().slice(0, 10);
+const parse = (text) => new Date(`${text}T12:00:00Z`);
+const mondayOf = (text) => {
+  const d = parse(text);
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  return iso(d);
+};
+const short = (text) => parse(text).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+
+/** Zet de dagcijfers om naar een reeks per dag of per week, inclusief dagen zonder verkoop. */
+function buildSeries(daily, mode) {
+  const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' });
+  const starts = [...daily.map((d) => d.date), ...actions.map((a) => a.date)].sort();
+  if (!starts.length) return [];
+  const step = mode === 'week' ? 7 : 1;
+  const from = mode === 'week' ? mondayOf(starts[0]) : starts[0];
+  const key = (text) => (mode === 'week' ? mondayOf(text) : text);
+  const sums = new Map();
+  daily.forEach((d) => sums.set(key(d.date), (sums.get(key(d.date)) ?? 0) + d.copies));
+  const out = [];
+  for (let t = parse(from).getTime(); iso(new Date(t)) <= today; t += step * DAY) {
+    const date = iso(new Date(t));
+    out.push({ date, copies: sums.get(date) ?? 0 });
+  }
+  return out;
+}
+
+function SalesChart({ daily, mode }) {
+  const series = buildSeries(daily, mode);
+  if (!series.length) return <p className="dash__note">Nog geen verkopen om te laten zien.</p>;
+  const step = mode === 'week' ? 7 : 1;
+  const maxV = Math.max(1, ...series.map((p) => p.copies));
+  const W = 640;
+  const H = 220;
+  const pad = { l: 28, r: 8, t: 22, b: 24 };
+  const bw = (W - pad.l - pad.r) / series.length;
+  const y = (v) => pad.t + (H - pad.t - pad.b) * (1 - v / maxV);
+  const slot = (text) => {
+    const first = parse(series[0].date).getTime();
+    return Math.floor((parse(text).getTime() - first) / (step * DAY));
+  };
+  const marks = actions
+    .map((a, i) => ({ ...a, n: i + 1, i: slot(a.date) }))
+    .filter((a) => a.i >= 0 && a.i < series.length);
+  const every = Math.max(1, Math.ceil(series.length / 7));
+  return (
+    <>
+      <svg className="dash__line" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Verkochte exemplaren per ${mode === 'week' ? 'week' : 'dag'}`}>
+        <line x1={pad.l} x2={W - pad.r} y1={y(0)} y2={y(0)} className="dash__axis" />
+        <text x={pad.l - 6} y={y(maxV) + 4} textAnchor="end" className="dash__tick">{maxV}</text>
+        <text x={pad.l - 6} y={y(0) + 4} textAnchor="end" className="dash__tick">0</text>
+        {series.map((p, i) => (
+          <g key={p.date}>
+            <rect className="dash__col" x={pad.l + i * bw + bw * 0.15} width={bw * 0.7} y={y(p.copies)} height={y(0) - y(p.copies)}>
+              <title>{`${short(p.date)}: ${p.copies}`}</title>
+            </rect>
+            {i % every === 0 && (
+              <text x={pad.l + i * bw + bw / 2} y={H - 6} textAnchor="middle" className="dash__tick">{short(p.date)}</text>
+            )}
+          </g>
+        ))}
+        {marks.map((m) => (
+          <g key={`${m.date}-${m.label}`}>
+            <line x1={pad.l + m.i * bw + bw / 2} x2={pad.l + m.i * bw + bw / 2} y1={pad.t - 6} y2={y(0)} className="dash__mark" />
+            <circle cx={pad.l + m.i * bw + bw / 2} cy={pad.t - 10} r="8" className="dash__flag" />
+            <text x={pad.l + m.i * bw + bw / 2} y={pad.t - 6.5} textAnchor="middle" className="dash__flagnum">{m.n}</text>
+          </g>
+        ))}
+      </svg>
+      {marks.length > 0 && (
+        <ol className="dash__legend">
+          {marks.map((m) => (
+            <li key={`${m.date}-${m.label}`}>
+              <span className="dash__flag-dot">{m.n}</span>
+              {short(m.date)}: {m.label}
+            </li>
+          ))}
+        </ol>
+      )}
+    </>
+  );
+}
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
@@ -25,6 +109,7 @@ export default function DashboardPage() {
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [mode, setMode] = useState('day');
 
   // Niet laten indexeren en een neutrale titel.
   useEffect(() => {
@@ -170,6 +255,17 @@ export default function DashboardPage() {
                   </li>
                 )}
               </ul>
+            </section>
+
+            <section className="dash__chart" aria-label="Verkochte exemplaren in de tijd">
+              <div className="dash__head">
+                <h2>In de tijd</h2>
+                <span className="dash__toggle" role="group" aria-label="Per dag of per week">
+                  <button type="button" aria-pressed={mode === 'day'} onClick={() => setMode('day')}>Per dag</button>
+                  <button type="button" aria-pressed={mode === 'week'} onClick={() => setMode('week')}>Per week</button>
+                </span>
+              </div>
+              <SalesChart daily={data.daily ?? []} mode={mode} />
             </section>
 
             <section className="dash__chart" aria-label="Verkochte exemplaren per persoon">

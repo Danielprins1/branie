@@ -259,3 +259,25 @@
     gap: 0.5rem;
   }
 }
+
+/* ---------- Verkoop in de tijd ---------- */
+.dash__head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+.dash__head h2 { margin: 0; }
+.dash__toggle { display: inline-flex; border: 2px solid var(--color-ink); }
+.dash__toggle button {
+  padding: 0.35rem 0.8rem; border: 0; background: transparent; color: var(--color-ink);
+  font: inherit; font-weight: 700; cursor: pointer;
+}
+.dash__toggle button[aria-pressed='true'] { background: var(--color-ink); color: var(--color-cream); }
+.dash__line { width: 100%; height: auto; display: block; overflow: visible; }
+.dash__axis { stroke: var(--color-ink); stroke-width: 1.5; }
+.dash__tick { font-size: 10px; fill: var(--color-ink); opacity: 0.7; }
+.dash__col { fill: var(--color-red); }
+.dash__mark { stroke: var(--color-bordeaux); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.dash__flag, .dash__flag-dot { fill: var(--color-bordeaux); }
+.dash__flagnum { font-size: 10px; font-weight: 700; fill: var(--color-cream); }
+.dash__legend { list-style: none; margin: 0.8rem 0 0; padding: 0; display: grid; gap: 0.3rem; font-size: 0.9rem; }
+.dash__flag-dot {
+  display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; margin-right: 0.5rem;
+  border-radius: 50%; background: var(--color-bordeaux); color: var(--color-cream); font-size: 0.75rem; font-weight: 700;
+}

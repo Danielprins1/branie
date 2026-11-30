@@ -11,3 +11,11 @@ export const dashboard = {
   slug: 'betalingen-piofwodom-2875',
   title: 'Verkoop per persoon',
 };
+
+/**
+ * Acties die als markering op de verkooplijn komen (Instagram-post, mail,
+ * evenement). Voeg er gewoon een regel bij: datum als JJJJ-MM-DD.
+ */
+export const actions = [
+  // { date: '2026-11-20', label: 'Presale live' },
+];
