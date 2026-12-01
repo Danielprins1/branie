@@ -157,7 +157,7 @@ export const december = {
   top: 'Decemberkorting',
   price: '€19,95',
   was: 'was €21,79',
-  note: 'inclusief 9% btw',
+  note: '',
 };
 
 export const preorder = {

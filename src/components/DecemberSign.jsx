@@ -7,7 +7,7 @@ export default function DecemberSign() {
     <p className="dec-text">
       <span className="dec-text__top">{d.top}</span>
       <span className="dec-text__price">
-        <strong>{d.price}</strong> <s>{d.was.replace(/^was\s*/i, '')}</s> <span>{d.note}</span>
+        <strong>{d.price}</strong> <s>{d.was.replace(/^was\s*/i, '')}</s>
       </span>
     </p>
   );
