@@ -37,7 +37,7 @@ export const faq = {
         ['Wanneer verschijnt BRANIE?', 'Op 14 januari 2027.'],
         ['Kan ik BRANIE nu al bestellen?', 'Ja, via [de pre-order](/#magazine) op deze website. Je bent dan een van de eersten met een exemplaar in handen.'],
         ['Waarom zou ik pre-orderen?', 'Je betaalt minder dan de losse prijs en je weet zeker dat je een exemplaar hebt. De oplage is 750 stuks.'],
-        ['Wat kost BRANIE?', '€24,99 per exemplaar. Tijdens de pre-order betaal je €19,99 excl. btw. Met 9% btw is dat €21,79, plus €4,63 verzendkosten (€4,25 excl. btw).'],
+        ['Wat kost BRANIE?', '€24,99 per exemplaar. Tijdens de pre-order betaal je normaal €19,99 excl. btw, met 9% btw €21,79. In december geldt de decemberkorting: dan betaal je €19,95 inclusief 9% btw. Daar komen €4,63 verzendkosten bij (€4,25 excl. btw).'],
         ['Hoe kan ik betalen?', 'Met iDEAL of creditcard. Je rekent veilig af via Stripe.'],
         ['Wanneer krijg ik mijn exemplaar?', 'De verschijning is op 14 januari 2027. Pre-orders worden rond die tijd met PostNL verstuurd, dus rond midden januari ligt BRANIE bij je op de mat.'],
         ['Verzenden jullie ook buiten Amsterdam?', 'Ja, we verzenden binnen heel Nederland met PostNL voor €4,63 (€4,25 excl. btw). Heb je een vouchercode van een van de BRANIE-makers? Vul die bij het afrekenen in en je betaalt geen verzendkosten.'],

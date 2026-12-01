@@ -419,3 +419,29 @@
     min-height: 0;
   }
 }
+
+/* ---------- Straatbordje: decemberkorting ---------- */
+.dec-sign { margin: 0 0 1.4rem; }
+.dec-sign__plate {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 0.1rem;
+  padding: 0.55rem 1.5rem 0.6rem;
+  background: #fffdf9; color: #14110f; text-align: center;
+  border: 3px solid #14110f; border-radius: 6px;
+  outline: 2px solid #fffdf9; outline-offset: -8px;
+  box-shadow: 0 0 0 1px #14110f inset, 2px 4px 8px rgb(0 0 0 / 0.3);
+  rotate: -2deg; position: relative;
+}
+.dec-sign__plate::before, .dec-sign__plate::after {
+  content: ''; position: absolute; top: 50%; width: 5px; height: 5px; border-radius: 50%;
+  background: #14110f; opacity: 0.55; translate: 0 -50%;
+}
+.dec-sign__plate::before { left: 8px; }
+.dec-sign__plate::after { right: 8px; }
+.dec-sign__top {
+  font-family: var(--font-display); font-weight: 900; text-transform: uppercase;
+  letter-spacing: 0.08em; font-size: 0.8rem; color: var(--color-red);
+}
+.dec-sign__price {
+  font-family: var(--font-display); font-weight: 900; font-size: 2.2rem; line-height: 1; letter-spacing: 0.02em;
+}
+.dec-sign__small { font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.8; }

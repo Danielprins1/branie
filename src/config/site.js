@@ -147,6 +147,19 @@ export const cookieBanner = {
 /* ------------------------------------------------------------------ */
 /* Pre-order                                                           */
 /* ------------------------------------------------------------------ */
+/**
+ * Decemberkorting: het straatbordje boven de pre-orderknop op de home.
+ * Zet `enabled` op false om het bordje te verbergen (vergeet dan niet
+ * preorder.url terug te zetten op de normale pre-sale link).
+ */
+export const december = {
+  enabled: true,
+  top: 'Decemberkorting',
+  price: '€19,95',
+  was: 'was €21,79',
+  note: 'inclusief 9% btw',
+};
+
 export const preorder = {
   label: 'PRE-ORDER BRANIE',
   /**
@@ -154,7 +167,7 @@ export const preorder = {
    * 'https://www.branie.nl/pre-order'. Zolang dit leeg is, laat de knop
    * duidelijk zien dat bestellen nog niet kan.
    */
-  url: 'https://buy.stripe.com/eVqbJ31RtaqKez55gNbQY05',
+  url: 'https://buy.stripe.com/5kQfZj3ZBgP80If10xbQY0b', // decemberkorting (€19,95 incl. btw). Normale pre-sale: https://buy.stripe.com/eVqbJ31RtaqKez55gNbQY05
   /**
    * Stripe-testlink (testmodus): werkt alleen op previews en lokaal, nooit
    * op de live site. Daar telt alleen `url` hierboven. Testbetalen met

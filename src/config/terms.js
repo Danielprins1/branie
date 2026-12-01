@@ -47,6 +47,7 @@ export const terms = {
       title: 'Prijzen',
       text: [
         'Een exemplaar kost in de pre-sale **€19,99 exclusief btw**. Met 9% btw is dat **€21,79**.',
+        'In december geldt de decemberkorting: dan kost een exemplaar **€19,95 inclusief 9% btw**.',
         'De verzendkosten zijn **€4,25 exclusief btw**, met 9% btw **€4,63**. Heb je een vouchercode van een van de BRANIE-makers, dan betaal je geen verzendkosten.',
         'Het totaalbedrag zie je op de betaalpagina voordat je betaalt. Je betaalt niets extra’s.',
       ],

@@ -2,6 +2,7 @@ import { forwardRef } from 'react';
 import { cover, magazine } from '../config/site.js';
 import MagazineCover from './MagazineCover.jsx';
 import PreOrderButton from './PreOrderButton.jsx';
+import DecemberSign from './DecemberSign.jsx';
 import BrandLogo from './BrandLogo.jsx';
 import { tearAway } from '../lib/tearAway.js';
 import { navigateTo } from '../lib/navigate.js';
@@ -44,6 +45,7 @@ const MagazineSection = forwardRef(function MagazineSection({ targetRef }, ref) 
             {magazine.closing}
           </p>
           <div className="magazine-section__cta" data-reveal>
+            <DecemberSign />
             <PreOrderButton />
           </div>
           <nav className="mag-more" aria-label="Meer van BRANIE">
