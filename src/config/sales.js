@@ -26,7 +26,7 @@ export const sales = {
       ['Lancering', '14 januari 2027'],
       ['Frequentie', 'Eenmalige editie'],
       ['Verkoopprijs', '€24,99'],
-      ['Pre-sale', '€19,99'],
+      ['Pre-sale', '€19,95'],
       ['Oplage', '750'],
       ['Formaat', '24 × 30 cm'],
       ['Aantal pagina’s', '164'],
@@ -128,9 +128,9 @@ export const sales = {
   price: {
     heading: 'Wat kost BRANIE?',
     shop: { label: 'In de winkel', price: '€24,99' },
-    presale: { label: 'Pre-sale', price: '€19,99' },
+    presale: { label: 'Pre-sale', price: '€19,95' },
     /** Het magazine valt onder 9% btw. */
-    note: 'De pre-sale prijs is €19,99 exclusief 9% btw, dus €21,79 inclusief btw.',
+    note: 'De pre-sale prijs is €19,95 inclusief 9% btw.',
   },
 
   delivery: {
