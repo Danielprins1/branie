@@ -420,21 +420,12 @@
   }
 }
 
-/* ---------- Straatbordje: decemberkorting ---------- */
-.dec-sign { margin: 0 0 1.5rem; }
-.dec-sign__plate {
-  display: inline-flex; flex-direction: column; gap: 0.35rem; min-width: min(100%, 21rem);
-  padding: 0.7rem 1.1rem 0.75rem; box-sizing: border-box;
-  background: #fffdf9; color: #14110f;
-  border-radius: 10px; border: 2px solid #14110f;
-  box-shadow: 0 0 0 5px #fffdf9, 0 0 0 7px #14110f, 3px 6px 10px rgb(0 0 0 / 0.25);
-  font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-weight: 800; text-transform: uppercase;
+/* ---------- Decemberkorting (tekst boven de knop) ---------- */
+.dec-text { margin: 0 0 1.1rem; display: grid; gap: 0.15rem; }
+.dec-text__top {
+  font-family: var(--font-display); font-weight: 900; text-transform: uppercase;
+  font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1; letter-spacing: 0.02em; color: var(--color-red);
 }
-.dec-sign__row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-.dec-sign__top { font-size: 1rem; letter-spacing: 0.14em; }
-.dec-sign__x { font-size: 0.85rem; letter-spacing: 0.08em; color: var(--color-red); }
-.dec-sign__line { height: 2px; background: #14110f; }
-.dec-sign__row--price { justify-content: flex-start; align-items: baseline; gap: 0.9rem; }
-.dec-sign__price { font-size: 2.6rem; line-height: 1; letter-spacing: 0.01em; }
-.dec-sign__was { font-size: 1.1rem; color: var(--color-red); text-decoration: line-through; text-decoration-thickness: 2px; }
-.dec-sign__small { font-size: 0.7rem; letter-spacing: 0.12em; font-weight: 700; opacity: 0.75; }
+.dec-text__price { font-size: 1.05rem; color: var(--color-ink); }
+.dec-text__price strong { font-size: 1.25rem; }
+.dec-text__price s { color: #5b4f49; margin-inline: 0.2rem; }

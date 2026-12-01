@@ -148,7 +148,7 @@ export const cookieBanner = {
 /* Pre-order                                                           */
 /* ------------------------------------------------------------------ */
 /**
- * Decemberkorting: het straatbordje boven de pre-orderknop op de home.
+ * Decemberkorting: de tekst boven de pre-orderknop op de home.
  * Zet `enabled` op false om het bordje te verbergen (vergeet dan niet
  * preorder.url terug te zetten op de normale pre-sale link).
  */
