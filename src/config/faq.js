@@ -42,7 +42,7 @@ export const faq = {
         ['Wanneer krijg ik mijn exemplaar?', 'De verschijning is op 14 januari 2027. Pre-orders worden rond die tijd met PostNL verstuurd, dus rond midden januari ligt BRANIE bij je op de mat.'],
         ['Verzenden jullie ook buiten Amsterdam?', 'Ja, we verzenden binnen heel Nederland met PostNL voor €4,63 (€4,25 excl. btw). Heb je een vouchercode van een van de BRANIE-makers? Vul die bij het afrekenen in en je betaalt geen verzendkosten.'],
         ['Kan ik BRANIE ook in de winkel kopen?', 'Ja. De verkooppunten maken we binnenkort bekend.'],
-        ['Is BRANIE een leuk cadeau?', 'Voor elke Amsterdammer, en voor iedereen die ooit verliefd werd op de stad: ja.'],
+        ['Is BRANIE een leuk kado?', 'Voor elke Amsterdammer, en voor iedereen die ooit verliefd werd op de stad: ja.'],
       ],
     },
     {

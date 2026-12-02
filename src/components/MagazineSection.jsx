@@ -60,8 +60,8 @@ const MagazineSection = forwardRef(function MagazineSection({ targetRef }, ref) 
                 window.scrollTo(0, 0);
               }}
             >
-              <span className="mag-tile__eyebrow">Cadeaubon</span>
-              <span className="mag-tile__title">Geef BRANIE cadeau</span>
+              <span className="mag-tile__eyebrow">Kadobon</span>
+              <span className="mag-tile__title">Geef BRANIE kado</span>
               <span className="mag-tile__sub">Digitale bon, direct in je mail.</span>
               <span className="mag-tile__arrow" aria-hidden="true">
                 →

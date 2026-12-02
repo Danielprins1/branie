@@ -281,7 +281,7 @@ en hoeveel van de 750 zijn er in totaal weg. De cijfers komen live uit Stripe. T
 Foutmeldingen: "nog niet gekoppeld" = een van de twee variabelen ontbreekt. "Stripe geeft de gegevens niet" = de sleutel
 mist een leesrecht. De cijfers kloppen alleen als kopers de vouchercode invullen; bestellingen zonder code staan apart.
 
-## De cadeaubon (`/cadeau`)
+## De kadobon (`/cadeau`)
 
 Een pagina om een BRANIE-cadeaubon te kopen (blok A) en te verzilveren (blok B). De betaling loopt via Stripe en het
 versturen en controleren van de bon via Make; de site bouwt zelf geen betaal- of codecontrole.

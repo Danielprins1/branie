@@ -14,7 +14,7 @@ const dismissed = () => {
 };
 
 /**
- * Tijdelijke banner bovenaan de homepage: "Nog een cadeau nodig? Geef BRANIE."
+ * Tijdelijke banner bovenaan de homepage: "Nog een kado nodig? Geef BRANIE."
  * Uitzetten: `gift.banner.enabled` in src/config/gift.js.
  * Wie hem wegklikt, ziet hem niet meer tot het volgende bezoek.
  */
@@ -32,7 +32,7 @@ export default function GiftBanner() {
   };
 
   return (
-    <aside className="gift-banner" aria-label="Cadeaubon">
+    <aside className="gift-banner" aria-label="Kadobon">
       <a
         className="gift-banner__link"
         href="/cadeau"

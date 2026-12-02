@@ -9,7 +9,7 @@ import BrandLogo from '../components/BrandLogo.jsx';
 import Asterisk from '../components/Asterisk.jsx';
 
 /**
- * Bedankpagina na het kopen van een cadeaubon (/cadeau/bedankt). Stripe stuurt
+ * Bedankpagina na het kopen van een kadobon (/cadeau/bedankt). Stripe stuurt
  * de koper hierheen na het betalen. Teksten: src/config/gift.js → thanks.
  */
 export default function GiftThanksPage() {

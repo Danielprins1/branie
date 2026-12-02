@@ -1,7 +1,7 @@
 /**
- * BRANIE: de cadeaubon (pagina /cadeau)
+ * BRANIE: de kadobon (pagina /cadeau)
  * ------------------------------------------------------------------
- * Alles voor de cadeaubon staat hier: de twee koppelingen, de teksten,
+ * Alles voor de kadobon staat hier: de twee koppelingen, de teksten,
  * de SEO en de banner op de homepage.
  *
  * De betaling loopt via Stripe en het versturen en controleren van de bon
@@ -25,12 +25,12 @@ export const gift = {
 
   /** Afbeelding van de bon, in src/assets/gift/. Vervang het bestand door de echte preview. */
   image: 'cadeaubon.webp',
-  imageAlt: 'Voorbeeld van de BRANIE-cadeaubon: een bon met een unieke code, goed voor één magazine.',
+  imageAlt: 'Voorbeeld van de BRANIE-kadobon: een bon met een unieke code, goed voor één magazine.',
 
   seo: {
-    title: 'BRANIE cadeaubon: geef Amsterdam cadeau',
+    title: 'BRANIE kadobon: geef Amsterdam kado',
     description:
-      'Geef BRANIE cadeau: het magazine over Amsterdam van 1950 tot nu. Digitale cadeaubon van € 24,95, direct in je mail. Verzilveren kan hier ook.',
+      'Geef BRANIE kado: het magazine over Amsterdam van 1950 tot nu. Digitale kadobon van € 24,95, direct in je mail. Verzilveren kan hier ook.',
   },
 
   /**
@@ -39,39 +39,39 @@ export const gift = {
    */
   banner: {
     enabled: true,
-    text: 'Nog een cadeau nodig? Geef BRANIE.',
+    text: 'Nog een kado nodig? Geef BRANIE.',
   },
 
   hero: {
-    script: 'de BRANIE cadeaubon',
-    title: 'Geef Amsterdam cadeau',
+    script: 'de BRANIE kadobon',
+    title: 'Geef Amsterdam kado',
     /** Voor wie een bon heeft gekregen en bovenaan terechtkomt. */
     receivedLabel: 'Bon gekregen?',
     receivedText: 'Scroll naar beneden om hem te verzilveren',
   },
 
   buy: {
-    heading: 'Geef BRANIE cadeau',
+    heading: 'Geef BRANIE kado',
     text: [
-      'Koop de bon en je krijgt hem binnen een paar minuten per mail, als pdf met een unieke code. Print hem uit en geef hem cadeau.',
+      'Koop de bon en je krijgt hem binnen een paar minuten per mail, als pdf met een unieke code. Print hem uit en geef hem kado.',
       'De ontvanger verzilvert de bon hieronder. Op 14 januari 2027 ligt BRANIE dan op de mat.',
     ],
     /** Waarschuwing bij de koopknop (en op de betaalpagina van Stripe, in custom_text). */
     emailNoteLabel: 'Let op:',
-    emailNote: 'de cadeaubon wordt per e-mail gestuurd naar het e-mailadres dat je bij het afrekenen invult. Controleer dit goed.',
-    button: 'Koop de cadeaubon',
+    emailNote: 'de kadobon wordt per e-mail gestuurd naar het e-mailadres dat je bij het afrekenen invult. Controleer dit goed.',
+    button: 'Koop de kadobon',
     haveOne: 'Heb je al een bon gekregen?',
     haveOneLink: 'Scroll naar beneden en verzilver hem.',
   },
 
   /** De pagina na het kopen van een bon (/cadeau/bedankt); Stripe stuurt de koper hierheen. */
   thanks: {
-    title: 'Bedankt voor je cadeaubon',
+    title: 'Bedankt voor je kadobon',
     heading: 'Bedankt, en goed gekozen!',
-    lead: 'Je BRANIE-cadeaubon is onderweg. Je ontvangt hem binnen een paar minuten per e-mail, als pdf met een unieke code.',
+    lead: 'Je BRANIE-kadobon is onderweg. Je ontvangt hem binnen een paar minuten per e-mail, als pdf met een unieke code.',
     steps: [
       ['Check je mail', 'De bon komt van info@braniemagazine.nl en gaat naar het e-mailadres dat je bij het afrekenen hebt ingevuld. Niets gezien? Kijk ook in je spam.'],
-      ['Print hem uit', 'Print de pdf en geef hem cadeau: in een envelop, in de schoen of onder de boom.'],
+      ['Print hem uit', 'Print de pdf en geef hem kado: in een envelop, in de schoen of onder de boom.'],
       ['De ontvanger verzilvert hem', 'Via de QR-code op de bon, of op braniemagazine.nl/cadeau. Op 14 januari 2027 ligt BRANIE dan op de mat.'],
     ],
     contactText: 'Vragen over je bestelling?',
@@ -81,7 +81,7 @@ export const gift = {
 
   redeem: {
     heading: 'Bon gekregen? Verzilver hem hier',
-    text: 'Heb je een BRANIE-cadeaubon gekregen? Zo verzilver je hem:',
+    text: 'Heb je een BRANIE-kadobon gekregen? Zo verzilver je hem:',
     steps: [
       'Vul de code van je bon in.',
       'Vul je naam, adres en e-mailadres in.',

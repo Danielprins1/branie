@@ -26,7 +26,7 @@ export const privacy = {
       title: 'Welke gegevens we gebruiken',
       text: [
         '**Bestelling van het magazine.** Je naam, bezorgadres, e-mailadres en eventueel de vouchercode die je hebt gebruikt. Je betaling verloopt via Stripe. Je bank- of kaartgegevens zien wij niet.',
-        '**Cadeaubon.** Koop je een cadeaubon, dan krijgen we je e-mailadres en betaalgegevens via Stripe. Verzilver je een bon, dan vul je zelf je naam, adres, e-mailadres en de code in. Die gegevens gaan via Make (automatisering) naar ons.',
+        '**Kadobon.** Koop je een kadobon, dan krijgen we je e-mailadres en betaalgegevens via Stripe. Verzilver je een bon, dan vul je zelf je naam, adres, e-mailadres en de code in. Die gegevens gaan via Make (automatisering) naar ons.',
         '**Nieuwsbrief.** Meld je je aan, dan bewaren we je e-mailadres, de datum van aanmelding en de pagina waarop je je aanmeldde.',
         '**Contact.** Mail je ons, dan bewaren we je mail en je e-mailadres om je antwoord te geven.',
         '**Website.** Onze hostingpartij verwerkt technische gegevens, zoals je IP-adres, om de site te laten werken en te beveiligen. Analytische cookies (Google Analytics) zetten we alleen aan als je daarvoor toestemming geeft.',

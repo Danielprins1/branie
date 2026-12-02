@@ -208,7 +208,7 @@ export default function BollardNav({ path }) {
             </li>
             <li>
               <a className="bollard__gift" href="/cadeau" aria-current={current('/cadeau')} onClick={(e) => go('/cadeau', e)}>
-                Cadeau
+                Kado
               </a>
             </li>
           </ul>

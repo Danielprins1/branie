@@ -102,7 +102,7 @@ export default function Footer() {
               </li>
               <li>
                 <a href="/cadeau" aria-current={here('/cadeau')} onClick={internal('/cadeau')}>
-                  Cadeaubon
+                  Kadobon
                 </a>
               </li>
               <li>

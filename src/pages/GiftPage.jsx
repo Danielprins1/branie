@@ -158,7 +158,7 @@ function RedeemForm() {
 }
 
 /**
- * Cadeaubon (/cadeau): blok A om een bon te kopen (via Stripe), blok B om er
+ * Kadobon (/cadeau): blok A om een bon te kopen (via Stripe), blok B om er
  * een te verzilveren (via Make). Teksten en koppelingen: src/config/gift.js.
  * Met ?code=... in de url wordt het codeveld ingevuld en scrolt de pagina naar blok B.
  */
@@ -226,7 +226,7 @@ export default function GiftPage() {
             <a
               className="paper-btn gift__btn"
               href={gift.stripeUrl}
-              onClick={() => track('begin_checkout', { currency: 'EUR', value: 24.95, item_name: 'BRANIE cadeaubon' })}
+              onClick={() => track('begin_checkout', { currency: 'EUR', value: 24.95, item_name: 'BRANIE kadobon' })}
             >
               {gift.buy.button} <span aria-hidden="true">→</span>
             </a>
