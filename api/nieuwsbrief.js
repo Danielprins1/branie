@@ -1,4 +1,4 @@
-import { createSign } from 'node:crypto';
+import { accessToken } from './_google.js';
 
 /**
  * Nieuwsbrief-aanmelding: zet het e-mailadres als nieuwe rij in een
@@ -12,32 +12,6 @@ import { createSign } from 'node:crypto';
  * Het tabblad moet "Aanmeldingen" heten (kolommen: datum, e-mail,
  * pagina, toestemming).
  */
-
-const b64 = (value) => Buffer.from(value).toString('base64url');
-
-async function accessToken(email, privateKey) {
-  const now = Math.floor(Date.now() / 1000);
-  const unsigned = `${b64(JSON.stringify({ alg: 'RS256', typ: 'JWT' }))}.${b64(
-    JSON.stringify({
-      iss: email,
-      scope: 'https://www.googleapis.com/auth/spreadsheets',
-      aud: 'https://oauth2.googleapis.com/token',
-      iat: now,
-      exp: now + 3600,
-    }),
-  )}`;
-  const signature = createSign('RSA-SHA256').update(unsigned).sign(privateKey, 'base64url');
-  const response = await fetch('https://oauth2.googleapis.com/token', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({
-      grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
-      assertion: `${unsigned}.${signature}`,
-    }),
-  });
-  if (!response.ok) throw new Error(`token ${response.status}`);
-  return (await response.json()).access_token;
-}
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');

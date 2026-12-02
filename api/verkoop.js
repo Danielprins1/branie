@@ -1,5 +1,6 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { collectStats, stripeClient } from './_stats.js';
+import { googleSettings, readRange } from './_google.js';
 
 /**
  * Het verkoopdashboard: geeft per vouchercode het aantal bestellingen en
@@ -12,6 +13,22 @@ import { collectStats, stripeClient } from './_stats.js';
 
 const digest = (text) => createHash('sha256').update(String(text)).digest();
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** Koppelingen uit het Sheet (tabblad 'Toewijzing'). Zonder Sheet of tabblad: gewoon geen koppelingen. */
+async function loadAssignments() {
+  const map = new Map();
+  if (!googleSettings()) return map;
+  try {
+    for (const [email, name] of await readRange('Toewijzing!A:B')) {
+      const mail = String(email ?? '').trim().toLowerCase();
+      const who = String(name ?? '').trim();
+      if (mail.includes('@') && who) map.set(mail, who);
+    }
+  } catch (error) {
+    console.error('Toewijzing:', error.message);
+  }
+  return map;
+}
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -39,7 +56,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    return res.status(200).json(await collectStats(stripeClient(key)));
+    return res.status(200).json(await collectStats(stripeClient(key), await loadAssignments()));
   } catch (error) {
     console.error('Verkoopdashboard:', error.message); // nooit de sleutel loggen
     return res.status(502).json({ error: 'stripe' });

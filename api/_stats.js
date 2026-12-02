@@ -1,5 +1,7 @@
 /**
  * Telt de verkoop per vouchercode, rechtstreeks uit Stripe.
+ * Bestellingen zonder code kunnen via een Google Sheet (tabblad 'Toewijzing',
+ * kolom A e-mail, kolom B naam) aan een persoon gekoppeld worden.
  * Geeft alleen aantallen terug, nooit namen, adressen of mailadressen
  * van kopers. Gebruikt door api/verkoop.js (een bestand dat met een
  * underscore begint is voor Vercel geen eigen adres).
@@ -43,7 +45,7 @@ async function listAll(get, path, params) {
 const idOf = (value) => (typeof value === 'string' ? value : value?.id);
 
 /** @param {(path: string, params?: object) => Promise<any>} get */
-export async function collectStats(get) {
+export async function collectStats(get, assignments = new Map()) {
   const [codes, sessions] = await Promise.all([
     listAll(get, '/v1/promotion_codes', {}),
     listAll(get, '/v1/checkout/sessions', {
@@ -52,7 +54,7 @@ export async function collectStats(get) {
     }),
   ]);
 
-  const byCode = new Map(codes.map((c) => [c.id, { name: c.metadata?.student || c.code, code: c.code, orders: 0, copies: 0 }]));
+  const byCode = new Map(codes.map((c) => [c.id, { name: c.metadata?.student || c.code, code: c.code, orders: 0, copies: 0, manual: 0 }]));
   const noCode = { orders: 0, copies: 0 };
   const total = { orders: 0, copies: 0, refunded: 0 };
   const perDay = new Map(); // 'JJJJ-MM-DD' (Amsterdamse tijd) -> { copies, orders }
@@ -78,6 +80,15 @@ export async function collectStats(get) {
     if (promoId) {
       if (!byCode.has(promoId)) byCode.set(promoId, { name: 'Andere code', code: '', orders: 0, copies: 0 });
       target = byCode.get(promoId);
+    } else {
+      // Geen code gebruikt: het team kan de bestelling met de hand aan iemand koppelen (op e-mailadres).
+      const email = (session.customer_details?.email ?? session.customer_email ?? '').trim().toLowerCase();
+      const seller = assignments.get(email);
+      if (seller) {
+        const found = [...byCode.values()].find((p) => p.name.toLowerCase() === seller.toLowerCase());
+        target = found ?? byCode.get(`hand-${seller.toLowerCase()}`) ?? byCode.set(`hand-${seller.toLowerCase()}`, { name: seller, code: '', orders: 0, copies: 0 }).get(`hand-${seller.toLowerCase()}`);
+        target.manual = (target.manual ?? 0) + 1;
+      }
     }
     const day = new Date(session.created * 1000).toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' });
     const slot = perDay.get(day) ?? { date: day, copies: 0, orders: 0 };

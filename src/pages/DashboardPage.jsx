@@ -279,7 +279,7 @@ export default function DashboardPage() {
                     </span>
                     <span className="dash__val">
                       <strong>{person.copies}</strong>
-                      <small>{plural(person.orders, 'bestelling', 'bestellingen')}</small>
+                      <small>{plural(person.orders, 'bestelling', 'bestellingen')}{person.manual > 0 ? `, waarvan ${person.manual} zonder code` : ''}</small>
                     </span>
                   </li>
                 ))}
