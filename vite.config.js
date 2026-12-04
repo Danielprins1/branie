@@ -1,9 +1,10 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { resolve } from 'node:path';
+import seo from './scripts/seo.mjs';
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), seo()],
   build: {
     rollupOptions: {
       // cadeau.html is dezelfde app met eigen titel, omschrijving en Open Graph-gegevens,
