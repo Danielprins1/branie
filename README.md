@@ -1,7 +1,7 @@
 # BRANIE
 
 Interactieve magazinewebsite voor **BRANIE**: een eigenzinnig magazine over Amsterdam, van 1950 tot nu.
-*Geen blad voor de mond.*
+*Op z’n Amsterdams.*
 
 Je komt binnen op een schermvullende fotomuur, met daaroverheen het logo en de pay-off. Scroll je naar beneden, dan
 komt de magazinecover los van de muur en valt hij in de volgende sectie, waar het magazine wordt gepresenteerd met

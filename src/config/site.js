@@ -14,7 +14,7 @@
 export const brand = {
   name: 'BRANIE',
   payoff: 'Op z\'n Amsterdams',
-  slogan: 'Geen blad voor de mond.',
+  slogan: 'Op z\'n Amsterdams.',
   /**
    * Het logo als SVG in src/assets/brand/. De kleur in het bestand doet
    * er niet toe: die kies je per plek met `logoColors` hieronder.
@@ -48,7 +48,7 @@ export const brand = {
 export const magazine = {
   /** Kleine regel boven de kop (leeg = niet tonen). */
   eyebrow: '',
-  slogan: 'Geen blad voor de mond.',
+  slogan: 'Op z\'n Amsterdams.',
   intro:
     'Amsterdam verandert. De mensen, de straten, de verhalen. BRANIE brengt het Amsterdam van vroeger en nu samen, verteld door de mensen die de stad maken.',
   closing: "Een magazine voor iedereen met Amsterdam in z'n hart.",
@@ -328,7 +328,7 @@ export const wallItems = [
     type: 'poster',
     tone: 'olive',
     lines: ['“Amsterdam', 'verandert.', 'De branie', 'blijft.”'],
-    script: 'Geen blad voor de mond.',
+    script: 'Op z\'n Amsterdams.',
     pillar: 'Algemeen',
     desktop: { x: 548, y: -8, w: 246, h: 326, r: 1.2, z: 2 },
     mobile: { x: 424, y: 140, w: 280, h: 370, r: 2, z: 3 },

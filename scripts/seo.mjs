@@ -77,7 +77,7 @@ function buildPages() {
     path: '/',
     title: 'BRANIE: magazine over Amsterdam van 1950 tot nu',
     description: 'BRANIE is een magazine over Amsterdam van 1950 tot nu, gemaakt door jonge makers. 164 pagina’s, oplage 750. Pre-order nu, verschijnt 14 januari 2027.',
-    h1: 'BRANIE: geen blad voor de mond',
+    h1: 'BRANIE: op z’n Amsterdams',
     body: [
       plain(magazine.intro),
       plain(magazine.closing),
