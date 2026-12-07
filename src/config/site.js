@@ -13,7 +13,7 @@
 /* ------------------------------------------------------------------ */
 export const brand = {
   name: 'BRANIE',
-  payoff: 'Geen blad voor de mond, Amsterdam doet wat ie wil',
+  payoff: 'Op z\'n Amsterdams',
   slogan: 'Geen blad voor de mond.',
   /**
    * Het logo als SVG in src/assets/brand/. De kleur in het bestand doet
